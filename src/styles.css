@@ -49,10 +49,79 @@ input:disabled {
   border: 1px solid #d7dee5;
   border-radius: 8px;
   display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
   justify-content: space-between;
   margin: 0 auto 16px;
   max-width: 1280px;
   padding: 14px 16px;
+}
+
+.tool-tabs {
+  background: #edf1f4;
+  border-radius: 8px;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+}
+
+.tool-tab {
+  align-items: center;
+  background: transparent;
+  border-radius: 6px;
+  color: #5a6772;
+  display: inline-flex;
+  font-weight: 650;
+  gap: 6px;
+  min-height: 36px;
+  padding: 8px 14px;
+}
+
+.tool-tab.active {
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgb(15 23 42 / 0.08);
+  color: #0f766e;
+}
+
+.tool-panels {
+  margin: 0 auto;
+  max-width: 1280px;
+}
+
+.tool-panel {
+  display: none;
+}
+
+.tool-panel.active {
+  display: block;
+}
+
+.tool-header {
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid #d7dee5;
+  border-radius: 8px;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  padding: 10px 14px;
+}
+
+.tool-status {
+  color: #66727f;
+  flex: 1;
+  font-size: 13px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.serial-assistant,
+.ota-upgrade {
+  min-width: 0;
 }
 
 .brand {
@@ -118,8 +187,6 @@ h1 {
   display: grid;
   gap: 16px;
   grid-template-columns: 310px minmax(0, 1fr);
-  margin: 0 auto;
-  max-width: 1280px;
 }
 
 .side-panel,
@@ -177,6 +244,75 @@ h1 {
   font-size: 14px;
   margin-top: 4px;
   overflow-wrap: anywhere;
+}
+
+.ota-firmware-card {
+  align-items: center;
+  background: #f6f8fa;
+  border: 1px solid #dfe5ea;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  padding: 12px;
+}
+
+.ota-firmware-card div {
+  min-width: 0;
+}
+
+.ota-firmware-card em {
+  color: #6a7580;
+  display: block;
+  font-size: 12px;
+  font-style: normal;
+  margin-top: 4px;
+}
+
+.ota-progress-block {
+  display: grid;
+  gap: 8px;
+}
+
+.ota-progress-head {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+.ota-progress-head span {
+  color: #6a7580;
+  font-size: 12px;
+}
+
+.ota-progress-head strong {
+  font-size: 14px;
+}
+
+.ota-progress-track {
+  background: #edf1f4;
+  border-radius: 999px;
+  height: 10px;
+  overflow: hidden;
+}
+
+.ota-progress-bar {
+  background: linear-gradient(90deg, #0f766e, #14b8a6);
+  border-radius: 999px;
+  height: 100%;
+  transition: width 180ms ease;
+}
+
+.ota-log-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 220px);
+  min-width: 0;
+  padding: 16px;
+}
+
+.ota-log {
+  flex: 1;
+  min-height: 280px;
 }
 
 .button-grid {
@@ -499,7 +635,7 @@ h1 {
   border-radius: 8px;
   display: grid;
   gap: 10px;
-  grid-template-rows: auto auto minmax(0, 1fr);
+  grid-template-rows: auto auto auto minmax(0, 1fr);
   max-height: 334px;
   min-height: 0;
   overflow: hidden;
@@ -508,10 +644,30 @@ h1 {
 
 .drawer-manager {
   border: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
   height: 100%;
   max-height: none;
+  min-height: 0;
   overflow: hidden;
   padding: 16px;
+}
+
+.drawer-manager .quick-list {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.drawer-manager .quick-add .primary.compact {
+  flex: 0 0 auto;
+  width: 100%;
+}
+
+.drawer-manager .quick-manager-head,
+.drawer-manager .quick-tools,
+.drawer-manager .quick-add {
+  flex-shrink: 0;
 }
 
 .quick-manager-head {
@@ -572,15 +728,31 @@ h1 {
 }
 
 .quick-add {
-  display: grid;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
   gap: 8px;
-  grid-template-columns: 1fr;
 }
 
 .quick-row {
-  display: grid;
+  background: #f7f9fa;
+  border: 1px solid #dbe3e9;
+  border-radius: 8px;
+  display: flex;
+  flex: none;
+  flex-direction: column;
   gap: 8px;
-  grid-template-columns: 1fr auto auto;
+  padding: 10px;
+}
+
+.quick-row-actions {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+}
+
+.quick-row-actions .secondary.compact {
+  flex: 1;
 }
 
 .quick-add input,
@@ -593,12 +765,15 @@ h1 {
 }
 
 .quick-row input[aria-label="固定发送内容"] {
-  grid-column: 1 / -1;
+  width: 100%;
 }
 
 .quick-list {
-  display: grid;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
   gap: 8px;
+  justify-content: flex-start;
   min-height: 0;
   overflow-y: auto;
   padding-right: 2px;
@@ -652,7 +827,11 @@ h1 {
   border-left: 1px solid #d7dee5;
   box-shadow: -18px 0 38px rgb(15 23 42 / 0.18);
   bottom: 0;
+  display: flex;
+  flex-direction: column;
   max-width: min(420px, calc(100vw - 24px));
+  min-height: 0;
+  overflow: hidden;
   position: fixed;
   right: 0;
   top: 0;
@@ -673,6 +852,7 @@ h1 {
   border-radius: 8px;
   color: #74808a;
   display: flex;
+  flex: none;
   font-size: 13px;
   justify-content: center;
   min-height: 46px;
@@ -743,6 +923,15 @@ h1 {
   .send-head {
     align-items: stretch;
     flex-direction: column;
+  }
+
+  .tool-tabs {
+    width: 100%;
+  }
+
+  .tool-tab {
+    flex: 1;
+    justify-content: center;
   }
 
   .workspace {
